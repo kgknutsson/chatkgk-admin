@@ -6,7 +6,7 @@ import type * as t from '@/types';
 import { useStripAriaExpanded, useCapabilities, useLocalize } from '@/hooks';
 import { getInitials, isFocusLost, cn } from '@/utils';
 import { DecorativeIcon } from '@/components/shared';
-import libreChatLogo from '@/assets/kgk.svg';
+import kgkLogo from '@/assets/kgk.svg';
 import { SettingsDialog } from './SettingsDialog';
 import { SystemCapabilities } from '@/constants';
 import { adminLogoutFn } from '@/server';
@@ -141,25 +141,21 @@ export function Sidebar({ user, collapsed, onToggle }: t.SidebarProps) {
       <aside
         aria-label={localize('com_a11y_admin_panel')}
         className={cn(
-          'sticky top-0 z-(--z-floating) flex h-screen shrink-0 flex-col overflow-hidden border-r border-(--cui-color-stroke-default) bg-(--cui-color-background-panel) transition-[width] duration-200',
+          'sticky top-0 z-(--z-floating) flex h-dvh shrink-0 flex-col overflow-hidden border-r border-(--cui-color-stroke-default) bg-(--kgk-sidebar) motion-safe:transition-[width] motion-safe:duration-200',
           collapsed ? 'w-14' : 'w-63',
         )}
       >
-        <div className="flex h-14 shrink-0 items-center px-2">
+        <div className="flex h-15 shrink-0 items-center px-2">
           <div
             className={cn(
               'flex items-center overflow-hidden px-1.5',
               collapsed ? RAIL_ROW : 'gap-2.5',
             )}
           >
-            <img
-              src={libreChatLogo}
-              alt={localize('com_a11y_logo_alt')}
-              className="h-6 w-6 shrink-0"
-            />
+            <img src={kgkLogo} alt={localize('com_a11y_logo_alt')} className="size-7 shrink-0" />
             <span
               className={cn(
-                'truncate text-sm font-semibold text-(--cui-color-text-default)',
+                'truncate text-base font-bold tracking-tight text-(--kgk-ink)',
                 collapsed && RAIL_LABEL,
               )}
             >
@@ -169,7 +165,7 @@ export function Sidebar({ user, collapsed, onToggle }: t.SidebarProps) {
         </div>
 
         <nav className="flex-1 overflow-y-auto px-2 py-2" role="navigation">
-          <div className="flex flex-col gap-0.5">
+          <div className="flex flex-col gap-1">
             {visibleItems.map((item) => (
               <Link
                 key={item.path}
@@ -178,10 +174,10 @@ export function Sidebar({ user, collapsed, onToggle }: t.SidebarProps) {
                 aria-label={collapsed ? localize(item.labelKey) : undefined}
                 title={collapsed ? localize(item.labelKey) : undefined}
                 className={cn(
-                  'flex h-8 items-center overflow-hidden rounded-md px-2.5 text-sm whitespace-nowrap no-underline transition-colors duration-100',
+                  'flex h-10 items-center overflow-hidden rounded-(--cui-radii-sm) px-2.5 text-sm whitespace-nowrap no-underline motion-safe:transition-colors',
                   collapsed ? RAIL_ROW : 'gap-2.5',
                   isActive(item.path)
-                    ? 'bg-(--cui-color-background-active) font-medium text-(--cui-color-text-default)'
+                    ? 'bg-(--kgk-selected) font-semibold text-(--kgk-ink)'
                     : 'font-normal text-(--cui-color-text-muted) hover:bg-(--cui-color-background-hover) hover:text-(--cui-color-text-default)',
                 )}
               >

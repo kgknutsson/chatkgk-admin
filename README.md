@@ -2,6 +2,12 @@
 
 KGK's fork of the [LibreChat Admin Panel](https://github.com/LibreChat-AI/admin-panel) (AGPL-3.0), used by [ChatKGK](https://github.com/kgknutsson/chatkgk). Work happens on the `kgk` branch; `main` tracks upstream.
 
+| Manage users | Review tool requests |
+| --- | --- |
+| [![Demo accounts and their roles](docs/screenshots/users.png)](docs/screenshots/users.png) | [![Pending requests for SQL and Python access](docs/screenshots/requests.png)](docs/screenshots/requests.png) |
+
+[See all 6 admin screenshots](docs/SCREENSHOTS.md) for a walkthrough of accounts, roles, group access, approvals and usage. All examples use fictional data.
+
 KGK additions (backed by the `kgk-admin-api` service in the ChatKGK repo):
 
 - **Users**: enabled, with **Offboard** (full GDPR deletion incl. prompt logs) and a shortcut to a user's prompts.

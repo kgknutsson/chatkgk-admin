@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/open-sans';
 
 @theme {
   --z-sticky: 10; /* sticky table/section headers (in-tree) */
@@ -200,6 +201,57 @@
   }
 }
 
+/* Click UI supplies its own layered theme. Keep its controls and our Tailwind shell in sync. */
+:root {
+  --kgk-sidebar: #f4f7fc;
+  --kgk-selected: #dce9ff;
+  --kgk-ink: #0032a0;
+  --kgk-action: #0032a0;
+  --kgk-action-hover: #062165;
+  --cui-color-text-default: #152641;
+  --cui-color-text-muted: #4b5e7a;
+  --cui-color-title-default: #152641;
+  --cui-color-text-link: #006db1;
+  --cui-color-background-default: #fff;
+  --cui-color-background-panel: #fff;
+  --cui-color-background-hover: #e7effb;
+  --cui-color-background-muted: var(--kgk-sidebar);
+  --cui-color-background-active: var(--kgk-selected);
+  --cui-color-stroke-default: #dbe4f1;
+  --cui-color-stroke-intense: #c2d0e5;
+  --cui-color-accent: var(--kgk-action);
+  --cui-color-text-primary: var(--kgk-ink);
+  --cui-color-outline: #006db1;
+  --cui-radii-sm: 0.625rem;
+  --click-button-basic-color-primary-background-default: var(--kgk-action);
+  --click-button-basic-color-primary-background-hover: var(--kgk-action-hover);
+  --click-button-basic-color-primary-background-active: var(--kgk-action-hover);
+  --click-button-basic-color-primary-stroke-default: var(--kgk-action);
+  --click-button-basic-color-primary-stroke-hover: var(--kgk-action-hover);
+  --click-button-basic-color-primary-stroke-active: var(--kgk-action-hover);
+  --click-button-basic-color-primary-text-default: #fff;
+  --click-button-basic-color-primary-text-hover: #fff;
+  --click-button-basic-color-primary-text-active: #fff;
+}
+
+:root[data-cui-theme='dark'] {
+  --kgk-sidebar: #0c1423;
+  --kgk-selected: #213c66;
+  --kgk-ink: #d1ebff;
+  --kgk-action: #006db1;
+  --kgk-action-hover: #0032a0;
+  --cui-color-text-default: #ecf2fc;
+  --cui-color-text-muted: #b1c1db;
+  --cui-color-title-default: #ecf2fc;
+  --cui-color-text-link: #7dbeff;
+  --cui-color-background-default: #10192a;
+  --cui-color-background-panel: #10192a;
+  --cui-color-background-hover: #1a2b47;
+  --cui-color-background-muted: #1a283f;
+  --cui-color-stroke-default: #2b3d57;
+  --cui-color-stroke-intense: #425774;
+}
+
 html {
   overflow: hidden;
 }
@@ -229,22 +281,21 @@ html {
 
 body {
   @apply m-0;
-  font-family:
-    'Inter',
-    'SF Pro Display',
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    'Roboto',
-    'Oxygen',
-    'Ubuntu',
-    'Cantarell',
-    'Fira Sans',
-    'Droid Sans',
-    'Helvetica Neue',
-    sans-serif;
+  color: var(--cui-color-text-default);
+  background: var(--cui-color-background-default);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+body,
+button,
+input,
+textarea,
+select,
+h1,
+h2,
+h3 {
+  font-family: 'Open Sans Variable', system-ui, sans-serif;
 }
 
 code {
