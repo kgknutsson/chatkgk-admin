@@ -80,7 +80,7 @@
     --cui-color-text-danger: #c81e1e;
     --cui-color-title-default: #161517;
     --cui-color-title-muted: #6c6f77;
-    --cui-color-accent: #437eef;
+    --cui-color-accent: #0032a0; /* KGK blue */
     --cui-color-outline: #437eef;
     --cui-color-shadow: rgb(0% 0% 0% / 0.1);
     --cui-color-accent-success: #16a34a;
@@ -125,7 +125,7 @@
     --cui-color-text-danger: #ffbaba;
     --cui-color-title-default: rgb(97.5% 97.5% 97.5%);
     --cui-color-title-muted: #b3b6bd;
-    --cui-color-accent: #6f9cf5;
+    --cui-color-accent: #5b8def; /* KGK blue, dark */
     --cui-color-outline: #6f9cf5;
     --cui-color-shadow: rgb(8.2353% 8.2353% 8.2353% / 0.6);
     --cui-color-accent-success: #4ade80;
@@ -171,7 +171,7 @@
       --cui-color-text-danger: #ffbaba;
       --cui-color-title-default: rgb(97.5% 97.5% 97.5%);
       --cui-color-title-muted: #b3b6bd;
-      --cui-color-accent: #6f9cf5;
+      --cui-color-accent: #5b8def; /* KGK blue, dark */
       --cui-color-outline: #6f9cf5;
       --cui-color-shadow: rgb(8.2353% 8.2353% 8.2353% / 0.6);
       --cui-color-accent-success: #4ade80;

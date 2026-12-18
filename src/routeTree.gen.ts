@@ -13,8 +13,10 @@ import { Route as AppRouteImport } from './routes/_app'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppAccessRouteImport } from './routes/_app/access'
+import { Route as AppActivityRouteImport } from './routes/_app/activity'
 import { Route as AppGrantsRouteImport } from './routes/_app/grants'
 import { Route as AppHelpRouteImport } from './routes/_app/help'
+import { Route as AppRequestsRouteImport } from './routes/_app/requests'
 import { Route as AppUsersRouteImport } from './routes/_app/users'
 import { Route as AppConfigurationIndexRouteImport } from './routes/_app/configuration/index'
 import { Route as AuthProviderCallbackRouteImport } from './routes/auth/$provider/callback'
@@ -38,6 +40,11 @@ const AppAccessRoute = AppAccessRouteImport.update({
   path: '/access',
   getParentRoute: () => AppRoute,
 } as any)
+const AppActivityRoute = AppActivityRouteImport.update({
+  id: '/activity',
+  path: '/activity',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppGrantsRoute = AppGrantsRouteImport.update({
   id: '/grants',
   path: '/grants',
@@ -46,6 +53,11 @@ const AppGrantsRoute = AppGrantsRouteImport.update({
 const AppHelpRoute = AppHelpRouteImport.update({
   id: '/help',
   path: '/help',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRequestsRoute = AppRequestsRouteImport.update({
+  id: '/requests',
+  path: '/requests',
   getParentRoute: () => AppRoute,
 } as any)
 const AppUsersRoute = AppUsersRouteImport.update({
@@ -68,8 +80,10 @@ export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/login': typeof LoginRoute
   '/access': typeof AppAccessRoute
+  '/activity': typeof AppActivityRoute
   '/grants': typeof AppGrantsRoute
   '/help': typeof AppHelpRoute
+  '/requests': typeof AppRequestsRoute
   '/users': typeof AppUsersRoute
   '/auth/$provider/callback': typeof AuthProviderCallbackRoute
   '/configuration/': typeof AppConfigurationIndexRoute
@@ -77,8 +91,10 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/access': typeof AppAccessRoute
+  '/activity': typeof AppActivityRoute
   '/grants': typeof AppGrantsRoute
   '/help': typeof AppHelpRoute
+  '/requests': typeof AppRequestsRoute
   '/users': typeof AppUsersRoute
   '/': typeof AppIndexRoute
   '/auth/$provider/callback': typeof AuthProviderCallbackRoute
@@ -89,8 +105,10 @@ export interface FileRoutesById {
   '/_app': typeof AppRouteWithChildren
   '/login': typeof LoginRoute
   '/_app/access': typeof AppAccessRoute
+  '/_app/activity': typeof AppActivityRoute
   '/_app/grants': typeof AppGrantsRoute
   '/_app/help': typeof AppHelpRoute
+  '/_app/requests': typeof AppRequestsRoute
   '/_app/users': typeof AppUsersRoute
   '/_app/': typeof AppIndexRoute
   '/auth/$provider/callback': typeof AuthProviderCallbackRoute
@@ -102,8 +120,10 @@ export interface FileRouteTypes {
     | '/'
     | '/login'
     | '/access'
+    | '/activity'
     | '/grants'
     | '/help'
+    | '/requests'
     | '/users'
     | '/auth/$provider/callback'
     | '/configuration/'
@@ -111,8 +131,10 @@ export interface FileRouteTypes {
   to:
     | '/login'
     | '/access'
+    | '/activity'
     | '/grants'
     | '/help'
+    | '/requests'
     | '/users'
     | '/'
     | '/auth/$provider/callback'
@@ -122,8 +144,10 @@ export interface FileRouteTypes {
     | '/_app'
     | '/login'
     | '/_app/access'
+    | '/_app/activity'
     | '/_app/grants'
     | '/_app/help'
+    | '/_app/requests'
     | '/_app/users'
     | '/_app/'
     | '/auth/$provider/callback'
@@ -166,6 +190,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAccessRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/activity': {
+      id: '/_app/activity'
+      path: '/activity'
+      fullPath: '/activity'
+      preLoaderRoute: typeof AppActivityRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/grants': {
       id: '/_app/grants'
       path: '/grants'
@@ -178,6 +209,13 @@ declare module '@tanstack/react-router' {
       path: '/help'
       fullPath: '/help'
       preLoaderRoute: typeof AppHelpRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/requests': {
+      id: '/_app/requests'
+      path: '/requests'
+      fullPath: '/requests'
+      preLoaderRoute: typeof AppRequestsRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/users': {
@@ -206,8 +244,10 @@ declare module '@tanstack/react-router' {
 
 interface AppRouteChildren {
   AppAccessRoute: typeof AppAccessRoute
+  AppActivityRoute: typeof AppActivityRoute
   AppGrantsRoute: typeof AppGrantsRoute
   AppHelpRoute: typeof AppHelpRoute
+  AppRequestsRoute: typeof AppRequestsRoute
   AppUsersRoute: typeof AppUsersRoute
   AppIndexRoute: typeof AppIndexRoute
   AppConfigurationIndexRoute: typeof AppConfigurationIndexRoute
@@ -215,8 +255,10 @@ interface AppRouteChildren {
 
 const AppRouteChildren: AppRouteChildren = {
   AppAccessRoute: AppAccessRoute,
+  AppActivityRoute: AppActivityRoute,
   AppGrantsRoute: AppGrantsRoute,
   AppHelpRoute: AppHelpRoute,
+  AppRequestsRoute: AppRequestsRoute,
   AppUsersRoute: AppUsersRoute,
   AppIndexRoute: AppIndexRoute,
   AppConfigurationIndexRoute: AppConfigurationIndexRoute,

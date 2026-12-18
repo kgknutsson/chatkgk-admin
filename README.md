@@ -1,3 +1,18 @@
+# ChatKGK Admin
+
+KGK's fork of the [LibreChat Admin Panel](https://github.com/LibreChat-AI/admin-panel) (AGPL-3.0), used by [ChatKGK](https://github.com/kgknutsson/chatkgk). Work happens on the `kgk` branch; `main` tracks upstream.
+
+KGK additions (backed by the `kgk-admin-api` service in the ChatKGK repo):
+
+- **Users**: enabled, with **Offboard** (full GDPR deletion incl. prompt logs) and a shortcut to a user's prompts.
+- **Activity**: usage per user/model, searchable prompt logs, and an admin access log of who read what.
+- **Tool requests**: approve or deny users' requests for admin-controlled MCP tools.
+- KGK branding.
+
+KGK code: `src/components/kgk/`, `src/server/kgk.ts`, `src/routes/_app/{activity,requests}.tsx`, `com_kgk_*` strings. Merge upstream with `git fetch upstream && git merge upstream/main`.
+
+---
+
 # LibreChat Admin Panel
 
 A browser-based management interface for [LibreChat](https://github.com/danny-avila/LibreChat). It connects to the same database as the main application and provides a GUI for tasks that would otherwise require editing `librechat.yaml` directly.

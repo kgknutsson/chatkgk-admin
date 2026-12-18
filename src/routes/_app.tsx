@@ -19,6 +19,8 @@ const ROUTE_TITLE_KEYS: Record<string, string> = {
   '/': 'com_dash_title',
   '/configuration': 'com_config_title',
   '/users': 'com_users_title',
+  '/activity': 'com_kgk_activity_title',
+  '/requests': 'com_kgk_requests_title',
   '/access': 'com_access_title',
   '/grants': 'com_grants_title',
   '/help': 'com_help_title',
@@ -47,9 +49,7 @@ export const Route = createFileRoute('/_app')({
 
     abortController.signal.throwIfAborted();
     const held =
-      cause === 'stay' &&
-      hasSessionRedirectHold() &&
-      previous?.pathname === location.pathname;
+      cause === 'stay' && hasSessionRedirectHold() && previous?.pathname === location.pathname;
     if (held) {
       if (!result.valid) {
         notifySessionRedirectHolds(

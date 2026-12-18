@@ -1,13 +1,14 @@
 import { useState, useMemo } from 'react';
 import { Icon } from '@clickhouse/click-ui';
+import { useNavigate } from '@tanstack/react-router';
 import { PrincipalType, SystemRoles } from 'librechat-data-provider';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import type { TUser } from 'librechat-data-provider';
 import type * as t from '@/types';
 import {
   availableScopesOptions,
-  deleteUserFn,
   groupAssignmentsQueryOptions,
+  offboardKgkUserFn,
   roleAssignmentsQueryOptions,
   usersQueryOptions,
 } from '@/server';
@@ -47,6 +48,7 @@ export function UsersPage() {
   const [deleteTarget, setDeleteTarget] = useState<TUser | null>(null);
   const [detailUser, setDetailUser] = useState<TUser | null>(null);
   const { message: announcement, announce } = useAnnouncement();
+  const navigate = useNavigate();
 
   const { data: users = [], isLoading } = useQuery(usersQueryOptions);
   const { data: roleAssignments = {} } = useQuery(roleAssignmentsQueryOptions);
@@ -61,16 +63,21 @@ export function UsersPage() {
     return set;
   }, [allScopes]);
 
+  /** KGK: offboarding erases the LibreChat account and its prompt logs/tool requests. */
   const deleteMutation = useMutation({
-    mutationFn: (user: TUser) => deleteUserFn({ data: { id: user.id } }),
-    onSuccess: (_data, user) => {
+    mutationFn: (user: TUser) =>
+      offboardKgkUserFn({ data: { email: user.email, userId: user.id } }),
+    onSuccess: (result, user) => {
       queryClient.invalidateQueries({ queryKey: ['users'] });
       queryClient.invalidateQueries({ queryKey: ['roleAssignments'] });
       queryClient.invalidateQueries({ queryKey: ['groupAssignments'] });
       queryClient.invalidateQueries({ queryKey: ['roleMembers'] });
       queryClient.invalidateQueries({ queryKey: ['groupMembers'] });
       void refreshScopes();
-      notifySuccess(localize('com_toast_user_deleted', { name: user.name }));
+      queryClient.invalidateQueries({ queryKey: ['kgk'] });
+      notifySuccess(
+        localize('com_kgk_offboarded_toast', { name: user.name, logs: result.promptLogs }),
+      );
       setDeleteTarget(null);
     },
     onError: (err: Error) =>
@@ -192,6 +199,9 @@ export function UsersPage() {
                   isLast={i === filtered.length - 1}
                   onViewDetails={() => setDetailUser(user)}
                   onDelete={() => setDeleteTarget(user)}
+                  onShowActivity={() =>
+                    navigate({ to: '/activity', search: { tab: 'prompts', user: user.email } })
+                  }
                   canManage={canManage}
                 />
               ))}
@@ -224,9 +234,12 @@ export function UsersPage() {
 
       <ConfirmDialog
         open={!!deleteTarget}
-        title={localize('com_users_delete_title')}
-        description={localize('com_users_delete_desc', { name: deleteTarget?.name ?? '' })}
-        confirmLabel={localize('com_ui_delete')}
+        title={localize('com_kgk_offboard_title')}
+        description={localize('com_kgk_offboard_desc', {
+          name: deleteTarget?.name ?? '',
+          email: deleteTarget?.email ?? '',
+        })}
+        confirmLabel={localize('com_kgk_offboard')}
         saving={deleteMutation.isPending}
         onConfirm={() => {
           if (deleteTarget) deleteMutation.mutate(deleteTarget);
@@ -247,6 +260,7 @@ function UserRow({
   isLast,
   onViewDetails,
   onDelete,
+  onShowActivity,
   canManage,
 }: t.UserRowProps) {
   const localize = useLocalize();
@@ -256,7 +270,12 @@ function UserRow({
     ...(canManage
       ? [
           {
-            label: localize('com_ui_delete'),
+            label: localize('com_kgk_show_prompts'),
+            icon: 'activity',
+            onClick: onShowActivity,
+          } as t.KebabMenuItem,
+          {
+            label: localize('com_kgk_offboard'),
             icon: 'trash',
             danger: true,
             onClick: onDelete,

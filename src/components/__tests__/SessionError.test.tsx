@@ -21,7 +21,7 @@ describe('SessionError', () => {
   it.each([false, true])(
     'leaves the page title unchanged during embedded recovery (ended: %s)',
     (ended) => {
-      const title = 'Configuration · LibreChat Admin Panel';
+      const title = 'Configuration · ChatKGK Admin';
       document.title = title;
       const { unmount } = render(<SessionError embedded ended={ended} />);
       expect(document.title).toBe(title);

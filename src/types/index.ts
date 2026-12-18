@@ -28,3 +28,4 @@ export type * from './system';
 export type * from './theme';
 export type * from './user';
 export type * from './values';
+export type * from './kgk';

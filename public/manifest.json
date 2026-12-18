@@ -1,15 +1,15 @@
 {
-  "short_name": "LibreChat Admin",
-  "name": "LibreChat Admin Panel",
+  "short_name": "ChatKGK Admin",
+  "name": "ChatKGK Admin",
   "icons": [
     {
-      "src": "favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/x-icon"
+      "src": "kgk-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
+  "theme_color": "#0032a0",
   "background_color": "#ffffff"
 }

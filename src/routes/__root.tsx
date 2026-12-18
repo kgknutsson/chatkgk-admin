@@ -38,7 +38,7 @@ export const Route = createRootRouteWithContext<t.RouterContext>()({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'LibreChat Admin Panel',
+        title: 'ChatKGK Admin',
       },
     ],
     links: [
@@ -48,7 +48,8 @@ export const Route = createRootRouteWithContext<t.RouterContext>()({
       },
       {
         rel: 'icon',
-        href: withBasePath('/favicon.ico', import.meta.env.VITE_BASE_PATH),
+        type: 'image/svg+xml',
+        href: withBasePath('/kgk-mark.svg', import.meta.env.VITE_BASE_PATH),
       },
     ],
   }),

@@ -26,6 +26,8 @@ export interface UserRowProps {
   isLast: boolean;
   onViewDetails: () => void;
   onDelete: () => void;
+  /** KGK: opens the user's prompt log on the Activity page. */
+  onShowActivity: () => void;
   canManage: boolean;
 }
 

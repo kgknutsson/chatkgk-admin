@@ -26,13 +26,13 @@ describe('SsoError', () => {
   });
 
   it('names the browser tab after the page', () => {
-    document.title = 'LibreChat Admin Panel';
+    document.title = 'ChatKGK Admin';
     render(<SsoError code={ssoCallbackError('auth_failed')} />);
 
     expect(document.title).toBe(
       `${localizeEn('com_auth_sso_error_title')} · ${localizeEn('com_app_name')}`,
     );
-    expect(document.title).toBe('Authentication failed · LibreChat Admin Panel');
+    expect(document.title).toBe('Authentication failed · ChatKGK Admin');
   });
 
   it('shows the generic phrase for an unknown error and none of its text', () => {

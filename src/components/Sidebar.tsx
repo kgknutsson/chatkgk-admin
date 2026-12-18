@@ -6,7 +6,7 @@ import type * as t from '@/types';
 import { useStripAriaExpanded, useCapabilities, useLocalize } from '@/hooks';
 import { getInitials, isFocusLost, cn } from '@/utils';
 import { DecorativeIcon } from '@/components/shared';
-import libreChatLogo from '@/assets/librechat.svg';
+import libreChatLogo from '@/assets/kgk.svg';
 import { SettingsDialog } from './SettingsDialog';
 import { SystemCapabilities } from '@/constants';
 import { adminLogoutFn } from '@/server';
@@ -19,13 +19,26 @@ const navItems: t.NavItem[] = [
     icon: 'settings',
     capability: SystemCapabilities.READ_CONFIGS,
   },
-  // TODO: re-enable once user management is ready
-  // {
-  //   labelKey: 'com_nav_users',
-  //   path: '/users',
-  //   icon: 'users',
-  //   capability: SystemCapabilities.READ_USERS,
-  // },
+  {
+    labelKey: 'com_nav_users',
+    path: '/users',
+    icon: 'users',
+    capability: SystemCapabilities.READ_USERS,
+  },
+  // KGK: prompt logs, usage and admin-access audit
+  {
+    labelKey: 'com_kgk_nav_activity',
+    path: '/activity',
+    icon: 'activity',
+    capability: SystemCapabilities.READ_USERS,
+  },
+  // KGK: users' requests for admin-controlled MCP tools
+  {
+    labelKey: 'com_kgk_nav_requests',
+    path: '/requests',
+    icon: 'puzzle-piece',
+    capability: SystemCapabilities.READ_GROUPS,
+  },
   {
     labelKey: 'com_nav_access',
     path: '/access',
